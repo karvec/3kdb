@@ -30,6 +30,7 @@ chars/*/private
 chars/*/vars.tin
 chars/*/gearrun_state.tin
 vars/boot.tin
+vars/dblog_*
 
 notes/
 common/bot/bots/knight-tour-solver-6.py
