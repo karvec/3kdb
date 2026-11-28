@@ -1,7 +1,7 @@
 #class {player_aliases} {kill}
 #class {player_aliases} {open}
 
-#NOP -- Mage aliases (setup_defense, contingencies, corpsetrig1, pmo) are in guilds/mage.tin;
+#NOP -- Mage aliases (corpsetrig1, pmo) are in guilds/mage.tin;
 
 #alias {_player_deadmanActions} {
     .pause;
