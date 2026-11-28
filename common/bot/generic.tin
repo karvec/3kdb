@@ -153,6 +153,7 @@
 };
 
 #nop kill the bot;
+#unalias {.stop};
 #alias {.stop} {
     .dogcare_botdone;
     .mapStepStop;
