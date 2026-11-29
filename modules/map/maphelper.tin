@@ -95,8 +95,8 @@
         #if {$bot[active] && !$bot[paused]} {#echo {Bot Paused!};.pause};
         #NOP -- a heartbeat resting the bot mustn't start it again while you're off somewhere;
         #if {"$bot[active]" == "1"} {#var bot[autopause] 0};
-        #NOP -- another go ends a walk back into the Catacombs;
-        #if {&{cata}} {.cata_stop};
+        #NOP -- another go ends a step walk back (common/areas/stepwalk.tin);
+        #if {&{swalk}} {.swalk_stop};
         #map get roomarea go_area;
         #map get roomvnum go_vnum;
         #if {"$go_area" == "Section Z" && "$go_vnum" != "24785" && "$go_vnum" != "24786" && "$incombat" == "1"} {
@@ -118,7 +118,12 @@
 			#if {"%1" == "$speedruns_name[$tmpItem]"} {
 				#var roomfound 1;
                 #if {"$toggles[go_echo]" != "0"} {#echo {Found room %1 - here we go!}};
-                #map run $speedruns_vnum[$tmpItem];
+                #NOP -- in or out of a step walk zone it walks one room at a time (common/areas/stepwalk.tin);
+                #if {@swalk_needed{$speedruns_vnum[$tmpItem]}} {
+                    .swalk_back $speedruns_vnum[$tmpItem];
+                } {
+                    #map run $speedruns_vnum[$tmpItem];
+                };
 			};
 		};
         #if !$roomfound {#echo {Unable to find %1}};
@@ -165,13 +170,13 @@
     };
 };
 
-#NOP -- A statue can block a speedwalk into the Catacombs, so that walk is in common/areas/catacombs.tin;
+#NOP -- A mob can block a speedwalk into the Catacombs or Doriendor Corishev, so those walks are in;
+#NOP -- common/areas/stepwalk.tin;
 #alias {go_back} {
-    #map get roomarea go_back_area {$go_back};
-    #if {"$go_back_area" != "" && &{cata_start[$go_back_area]}} {
-        .cata_back $go_back;
+    #if {@swalk_needed{$go_back}} {
+        .swalk_back $go_back;
     } {
-        #if {&{cata}} {.cata_stop};
+        #if {&{swalk}} {.swalk_stop};
         .run_to $go_back;
     };
 };
@@ -431,8 +436,29 @@
 #action {You lose your footing and wind up flat on your butt!} {#if {"$mapstep[on]" == "1"} {.mapStepSlip} {.mapSlip}} {2};
 
 #NOP Catacombs;
-#action {The ancient statue comes to life and bars your path.} {mapUndo;.cata_blocked} {2};
-#action {The statue moves to block your way.} {mapUndo;.cata_blocked} {2};
+#action {The ancient statue comes to life and bars your path.}
+{
+    mapUndo;
+    .swalk_blocked {statue};
+} {2};
+#action {The statue moves to block your way.}
+{
+    mapUndo;
+    .swalk_blocked {statue};
+} {2};
+
+#NOP The Land, Doriendor Corishev: the winds and the vortexes stop a move until they are killed;
+#action {^The %* takes you and throws you violently to the ground.$}
+{
+    mapUndo;
+    .swalk_blocked {%1};
+} {2};
+#NOP -- squeeze crack fails while a vortex is in the room (the game spells it manuever);
+#action {^The winds are just too strong for that manuever.$}
+{
+    mapUndo;
+    .swalk_blocked {vortex};
+} {2};
 
 #NOP Kyoto;
 #action {^-R-_A Poorly-lit Street} {
@@ -550,6 +576,107 @@
 #NOP Science Shuttle;
 #action {^The captain announces: Welcome to Midway Space Station.$} {exit;#map goto 8053}
 #action {^The captain announces: Welcome to Houston Transport Center.$} {exit;#map goto 381}
+
+#alias {go-midway} {
+    #var midway[then] {%1};
+    #var midway[tries] 0;
+    #class {midway_go} {kill};
+    #class {midway_go} {open};
+    #action {^You board the shuttle.$} {
+        #undelay {midway_board};
+        #undelay {midway_poll};
+        #var midway[state] ride;
+        #map goto 8052;
+    };
+    #action {^You leave the shuttle.$} {
+        #if {"$midway[state]" == "ride"} {.midwayDone};
+    };
+    #class {midway_go} {close};
+    #map get roomvnum midway_v;
+    #if {"$midway_v" == "381"} {
+        .midwayWait;
+    } {
+        #var midway[state] walk;
+        #echo {<afb>MIDWAY: walking up to the Houston platform for the Midway shuttle.<088>};
+        #map run 381;
+        #delay {midway_poll} {.midwayWalk 1} {2};
+    };
+};
+
+#NOP -- Walking up to the platform: on, once the map or the room line says so (3 minutes at most). After;
+#NOP -- 10 seconds it says what it sees, in case neither ever does;
+#alias {.midwayWalk} {
+    #if {"$midway[state]" != "walk"} {#return};
+    #map get roomvnum midway_v;
+    #var midway[here] 0;
+    #regexp {$room_short} {Suborbital Platform} {#var midway[here] 1};
+    #if {"$midway_v" == "381" || $midway[here]} {
+        .midwayWait;
+        #return;
+    };
+    #if {%1 == 5} {
+        #echo {<fab>MIDWAY: still walking: map at $midway_v, room line $room_short<088>};
+    };
+    #if {%1 >= 90} {
+        .midwayStop {not on the Houston platform after 3 minutes};
+        #return;
+    };
+    #math midway[n] {%1 + 1};
+    #delay {midway_poll} {.midwayWalk $midway[n]} {2};
+};
+
+#alias {.midwayWait} {
+    #var midway[state] wait;
+    #echo {<afb>MIDWAY: on the Houston platform, waiting for the shuttle.<088>};
+    .midwayCheck;
+    #if {"$midway[state]" == "wait"} {glance};
+    #delay {midway_poll} {.midwayPoll} {5};
+};
+
+#alias {.midwayCheck} {
+    #var midway_docked 0;
+    #foreach {$room[items][%*]} {midway_it} {
+        #regexp {$midway_it} {Midway Shuttlecraft} {#var midway_docked 1};
+    };
+    #if {$midway_docked && "$midway[state]" == "wait"} {
+        #var midway[state] board;
+        #echo {<afb>MIDWAY: the shuttle is in, boarding.<088>};
+        #send {board shuttle};
+        #NOP -- Not aboard in 4 seconds (it just left): back to waiting;
+        #delay {midway_board} {#if {"$midway[state]" == "board"} {#var midway[state] wait}} {4};
+    };
+};
+
+#alias {.midwayPoll} {
+    #if {"$midway[state]" != "wait" && "$midway[state]" != "board"} {#return};
+    #math midway[tries] {$midway[tries] + 1};
+    #if {$midway[tries] > 60} {
+        .midwayStop {no shuttle in 5 minutes};
+        #return;
+    };
+    .midwayCheck;
+    #if {"$midway[state]" == "wait"} {glance};
+    #delay {midway_poll} {.midwayPoll} {5};
+};
+
+#alias {.midwayDone} {
+    #class {midway_go} {kill};
+    #undelay {midway_poll};
+    #var midway[state] {};
+    #echo {<afb>MIDWAY: at Midway station.<088>};
+    #if {"$midway[then]" != ""} {#delay {midway_then} {$midway[then]} {2}};
+};
+
+#alias {.midwayStop} {
+    #class {midway_go} {kill};
+    #undelay {midway_poll};
+    #undelay {midway_board};
+    #var midway[state] {};
+    #echo {<fab>MIDWAY: %0, stopped.<088>};
+};
+
+#NOP -- go-borg: to the Borg Cubes start room (29250, through the VR arcade), shuttle and all. Then +borg;
+#alias {go-borg} {go-midway {#map run 29250}};
 
 #NOP Serinth;
 #action {You jump right into the water.} {#map goto 28271}
@@ -721,6 +848,7 @@
 		};
 	} {
 		mapUndo;
+		#if {&{swalk}} {.swalk_slipped};
 	};
 };
 

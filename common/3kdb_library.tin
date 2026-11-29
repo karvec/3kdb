@@ -301,6 +301,7 @@
 .add_library {mapon} {mapping} {start live mapping: brief off, static off} {'mapon'} {modules/map/mapper.tin};
 .add_library {mapoff} {mapping} {stop live mapping: brief on, static on} {'mapoff'} {modules/map/mapper.tin};
 .add_library {mapsearch} {mapping} {search map rooms by name and note text} {mapsearch <text>} {modules/map/mapper.tin};
+.add_library {emotes} {misc} {lists the souls (tap, jc, acp, club and the guild ones) that make other 3kdb players do something for you, which guild answers, and the toggle they need on} {'emotes'} {common/emotes.tin};
 .add_library {findhere} {misc} {finds where you are on the mud to correct map} {'findhere'} {modules/map/findhere.tin};
 .add_library {findhere2} {mapping} {narrow findhere by walking one exit direction} {findhere2 <direction>} {modules/map/findhere.tin};
 .add_library {findhere-auto} {mapping} {findhere, then walk the exits that narrow it down until the room is found} {findhere-auto [steps] / findhere-auto stop} {modules/map/findhere.tin};
@@ -340,6 +341,8 @@
 .add_library {mappath} {mapping} {map find path to pattern then path show} {mappath pattern text} {modules/map/maphelper.tin};
 .add_library {mapicons} {mapping} {echo unicode icon palette for map symbols} {'mapicons'} {modules/map/maphelper.tin};
 .add_library {go} {misc} {map run to speedrun. Pauses a running bot first, and inside the Section Z game waits for a fight to end} {go <speedrun>} {modules/map/maphelper.tin};
+.add_library {go-midway} {mapping} {up to the Houston platform, wait for the Midway shuttle and ride it, then run the command} {go-midway [command]} {modules/map/maphelper.tin};
+.add_library {go-borg} {mapping} {to the Borg Cubes start room, Midway shuttle and all (+borg does this itself)} {'go-borg'} {modules/map/maphelper.tin};
 .add_library {go_back} {mapping} {map run back to vnum saved by go alias, or where the bot paused. In the Catacombs it walks one step at a time and kills statues that block the way} {'go_back'} {modules/map/maphelper.tin};
 
 #NOP -------------------------- Chaos Aliases ----------------------------------;
@@ -385,6 +388,9 @@
 .add_library {wsea} {fantasy} {Westersea mission helper: mission book, hand-ins, rep grind, guard work and the main line. wsea alone lists the commands} {wsea [command]} {common/areas/westersea.tin};
 .add_library {sopem1} {fantasy} {enter sopem part 1} {'sopem1'} {common/areas/serinth.tin};
 .add_library {sopem2} {fantasy} {enter sopem part 2} {'sopem2'} {common/areas/serinth.tin};
+.add_library {luc} {fantasy} {Serinth 2.0 Lucanus bot (+lucanus): the pieces, the sections in walk order. luc help lists every command} {luc [command]} {common/areas/lucanus.tin};
+.add_library {luc++} {fantasy} {Lucanus bot: walk a section earlier. By section or piece} {luc++ <x> - Ex: luc++ sopem, luc++ gloves} {common/areas/lucanus.tin};
+.add_library {luc--} {fantasy} {Lucanus bot: walk a section later. By section or piece} {luc-- <x> - Ex: luc-- raric} {common/areas/lucanus.tin};
 .add_library {run_uk} {fantasy} {undead knight book and hunt loop} {'run_uk'} {common/areas/misc_common.tin};
 .add_library {hell-help} {fantasy} {Rastafan Hell: list the hell commands and what they do} {'hell-help'} {common/areas/rastafan_hell.tin};
 .add_library {hnext} {fantasy} {Rastafan Hell (Swirling Mists): one step toward the mountain, learning the week's exit names on the way, then scales the mountain} {'hnext'} {common/areas/rastafan_hell.tin};

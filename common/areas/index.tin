@@ -7,6 +7,7 @@
 #read common/areas/private.tin;
 #read common/areas/sectionz.tin;
 #read common/areas/serinth.tin;
+#read common/areas/lucanus.tin;
 #read common/areas/hockey.tin;
 #read common/areas/celestial_zodiacs.tin;
 #read common/areas/westersea.tin;
@@ -14,4 +15,4 @@
 #read common/areas/rastafan_hell.tin;
 #read common/areas/deathtaco.tin;
 #read common/areas/chaos_sewers.tin;
-#read common/areas/catacombs.tin;
+#read common/areas/stepwalk.tin;
