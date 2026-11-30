@@ -1,5 +1,7 @@
 import sys, requests, time, json
 
+import threekpi
+
 url = str(sys.argv[1])
 raw = " ".join(sys.argv[2:]).strip()
 
@@ -20,16 +22,25 @@ for record in raw.split("~"):
         "quantity": int(quantity),
     }))
 
-headers = {'Content-Type': "application/json", 'Accept': "application/json"}
+headers = threekpi.headers()
+
+def show(res):
+    # The reply first, then one SKIPPED line per name 3kpi doesn't have as a component.
+    # apiPostSatchel keeps those names for apiPostComponents
+    print(f"{res.status_code} {res.text}")
+    try:
+        for name in res.json().get("skipped", []):
+            print(f"SKIPPED {name}")
+    except ValueError:
+        pass
+
 
 try:
-    res = requests.post(url, json=data, headers=headers)
-    print(f"{res.status_code} {res.text}")
+    show(requests.post(url, json=data, headers=headers, timeout=30))
 except requests.exceptions.SSLError:
     time.sleep(3)
     try:
-        res = requests.post(url, json=data, headers=headers)
-        print(f"{res.status_code} {res.text}")
+        show(requests.post(url, json=data, headers=headers, timeout=30))
     except Exception as e:
         print(f"SSL error: {e}")
 except Exception as e:
