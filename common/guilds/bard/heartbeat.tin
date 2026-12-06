@@ -45,7 +45,7 @@
 	#if {$result < $bard_sing_until} {#return 1} {#return 0};
 };
 
-#NOP -- Keep empowered strikes up (175 karma), for the es defense and the es strategy. es_override waits;
+#NOP -- Keep empowered strikes up (175 karma) while maint es is picked. es_override waits;
 #NOP -- 6 seconds after sending so it isn't resent before the prompt shows ES;
 #alias {_bard_es} {
 	#if {$my[defs][es] > 0} {#return};

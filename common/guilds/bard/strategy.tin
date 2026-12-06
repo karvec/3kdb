@@ -8,7 +8,6 @@
 #list strategyList add {{{guild} {bard} {name} {assault} {active} {0} {description} {Bard: Martial Assault}}};
 #list strategyList add {{{guild} {bard} {name} {enrage} {active} {0} {description} {Bard: Enrage}}};
 #list strategyList add {{{guild} {bard} {name} {critic} {active} {0} {description} {Bard: Caustic Critic}}};
-#list strategyList add {{{guild} {bard} {name} {es} {active} {0} {description} {Bard: Empowered Strikes}}};
 #list strategyList add {{{guild} {bard} {name} {laugh} {active} {0} {description} {Bard: Heartening Laugh}}};
 #list strategyList add {{{guild} {bard} {name} {dharm} {active} {0} {description} {Bard: Defensive Harmony when HP is low}}};
 #list strategyList add {{{guild} {bard} {name} {fi} {active} {0} {description} {Bard: First Impression once a boot (checks stats at login)}}};
@@ -106,7 +105,6 @@
     };
 
     checkStrategy {critic} {_bard_critic};
-    checkStrategy {es} {_bard_es};
     checkStrategy {laugh} {_bard_laugh};
     checkStrategy {dharm} {_bard_dharm};
     checkStrategy {vampire} {_bard_vampire};
