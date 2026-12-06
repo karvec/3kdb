@@ -122,10 +122,6 @@
 };
 
 #alias {.botStartWalk} {
-    #if {$bot[walk] && @mapSlipArea{$bot[start_vnum]}} {
-        .mapStepTo {$bot[start_vnum]} {.botStartRead};
-        #return;
-    };
     #if {$bot[walk]} {.bot_run_start};
     #delay {bot_start} {.botStartRead} {4};
 };

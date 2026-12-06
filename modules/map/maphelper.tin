@@ -739,7 +739,7 @@
 	};
 };
 
-#var mapSlipAreas {Chaotic Sewers};
+#var mapSlipAreas {};
 #var mapstep[on] 0;
 
 #function {mapSlipArea} {
