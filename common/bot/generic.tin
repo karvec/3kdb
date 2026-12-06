@@ -267,7 +267,7 @@
                 };
             };
             #if {$collector[items]} {
-                .uniqueGetAll
+                #if {"$area" == "Chaotic Sewers"} {#NOP} {get all;}
             } {
                 #if $room_coins {get coins};
                 #if $room_tome {get tome};

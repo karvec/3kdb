@@ -48,7 +48,6 @@
     {sz_dev} {1}
     {sz_shield} {1}
     {teleport} {1}
-    {unique_pause} {0}
     {worlddrops} {0}
     {worlddrops2} {0}
     {worlddrops_notify} {1}
