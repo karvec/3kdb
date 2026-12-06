@@ -2,7 +2,7 @@
 #class {again_jugg_train} {open};
 
 #var jugg_train_skills {{death from above}{1}{punch}{2}{kick}{2}{jump jet}{3}{heat management}{3}{transpose}{1}{critical hit}{1}};
-#var jugg_train_from {{transpose}{50}{critical hit}{55}};
+#var jugg_train_from {{transpose}{60}{critical hit}{55}};
 #var jugg_train_every 300;
 #var jugg[train][pending] 0;
 #var jugg[train][chain] 0;
@@ -74,9 +74,9 @@
         #var tmpReady 1;
         #if {&jugg_train_from[$tmpKey]} {
             #var tmpReady 0;
-            #if {&jugg[suitlvl]} {
-                #if {$jugg[suitlvl] >= $jugg_train_from[$tmpKey]} {#var tmpReady 1};
-            };
+            #var tmpGlvl 0;
+            #regex {$my[score][guild_level]} {^{[0-9]+}$} {#var tmpGlvl &1};
+            #if {$tmpGlvl >= $jugg_train_from[$tmpKey]} {#var tmpReady 1};
         };
         #if {$tmpReady && &jugg[train][skill][$tmpKey] && $jugg_train_skills[$tmpKey] > 0} {
             #if {$jugg[train][skill][$tmpKey][rank] < $jugg[train][skill][$tmpKey][max]} {
@@ -104,6 +104,13 @@
         #var jugg[train][chain] 0;
         #if {$idle_flag} {.jtrain_done} {.jtrain_ask};
     };
+} {2};
+
+#action {^The computer chirps 'You can not train %* before guild level %d.'} {
+    #format tmpKey {%l} {%1};
+    #var jugg_train_from[$tmpKey] %2;
+    #echo {<cfb>autotrain: $tmpKey needs guild level %2, skipping it until then<088>};
+    #if {$jugg[train][chain]} {.jtrain_done};
 } {2};
 
 #class {again_jugg_train} {close};
