@@ -12,6 +12,7 @@
     {capsules} {0}
     {capsules_green} {0}
     {chatlog_says} {1}
+    {cheflog} {0}
     {corpse_echo} {0}
     {cult} {0}
     {discord_post} {0}
@@ -143,6 +144,7 @@
     {capsules_green} {Section Z: swallows another green capsule when one wears off}
     {chatlog_emotes} {Puts emotes in your chat log (same as chatlog emotes)}
     {chatlog_says} {Puts people's says in your chat log}
+    {cheflog} {Chef logs every dish (ingredients, times, chef progress, and effects when chefeat is on) to logs/cooking.csv (chefauto, chefpick and chefreport read it)}
     {circle_tracker} {Necros: sends gs (hidden) each combat round and adds a Next Circle % line to the hpbar. Details with circle_tracker. Won't work at tier I and above}
     {corpse_echo} {Tells you when a corpse comes out of your bag, coffin or freezer}
     {corpsetrig} {Runs your corpse actions after a kill (same as corpsetrig-on/corpsetrig-off)}

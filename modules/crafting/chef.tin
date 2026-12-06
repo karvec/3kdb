@@ -179,16 +179,18 @@
         #local chef_names {$chef_names$chef[pulled][$chef_pk] $chef_pk|};
         #local chef_times {$chef_times$chef_it[time]|}
     };
-    #script {chef_tmp} {test -s $chef[file] || echo new};
-    #if {"$chef_tmp[1]" == "new"} {
-        #line log {$chef[file]} {time,char,level_before,pct_before,level_after,pct_after,dish,ingredients,times,result,ate,flavour,effects}
+    #if {"$toggles[cheflog]" == "1"} {
+        #script {chef_tmp} {test -s $chef[file] || echo new};
+        #if {"$chef_tmp[1]" == "new"} {
+            #line log {$chef[file]} {time,char,level_before,pct_before,level_after,pct_after,dish,ingredients,times,result,ate,flavour,effects}
+        };
+        #local chef_result {cooked};
+        #if {"$chef[failed]" != ""} {
+            #local chef_result {$chef[failed]}
+        };
+        #line log {$chef[file]} {$chef_now,$user,$chef[before][level],$chef[before][pct],$chef[level],$chef[pct],$chef[dish],$chef_names,$chef_times,$chef_result,$chef[eat],$chef[flavour],$chef[effects]};
+        #echo {<ffa>Logged $chef[dish] to $chef[file] (chef $chef[before][level] $chef[before][pct]%% -> $chef[level] $chef[pct]%%)<088>};
     };
-    #local chef_result {cooked};
-    #if {"$chef[failed]" != ""} {
-        #local chef_result {$chef[failed]}
-    };
-    #line log {$chef[file]} {$chef_now,$user,$chef[before][level],$chef[before][pct],$chef[level],$chef[pct],$chef[dish],$chef_names,$chef_times,$chef_result,$chef[eat],$chef[flavour],$chef[effects]};
-    #echo {<ffa>Logged $chef[dish] to $chef[file] (chef $chef[before][level] $chef[before][pct]%% -> $chef[level] $chef[pct]%%)<088>};
     #var chef[phase] {idle};
     #if {$chef[auto] > 0} {
         #if {"$chef[failed]" == ""} {
