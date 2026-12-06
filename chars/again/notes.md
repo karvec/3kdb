@@ -31,7 +31,7 @@ State 2026-10-27: Gnome, botting Aegis with `botstack 6`. Earlier, 2026-10-26 ev
 - `juggernaut_train.tin`, strategy `autotrain`: after a kill (at most every `jugg_train_every` = 300 s) sends `gs2`
   (hidden), trains the lowest cost x weight skill from `jugg_train_skills` it can afford, re-reads `gs2`, repeats until
   the best pick is unaffordable (it saves for it). Weights: DFA 1, jump jet 1, punch 2, kick 2, heat management 3.
-  Add later: `#var {jugg_train_skills[transpose]} 1` at glvl ~50, `#var {jugg_train_skills[critical hit]} 1` at Gnome ~55.
+  Add later: transpose is trained from guild level 60 (jugg_train_from, game-enforced), `#var {jugg_train_skills[critical hit]} 1` at Gnome ~55.
   Hides gs2 with a temporary `#action {%*}` (priority 9) between the header and the `'---'` footer.
 - `chars/again/aliases.tin`: goal is a high combat % (karvec). A 10 s ticker (`again_ld`, always on) runs `ld` once
   Again has been out of combat `again_ld_after` = 300 s in a row AND nothing has been typed for `again_ld_idle` = 300 s
@@ -108,7 +108,7 @@ karvec: going Gnome as soon as Elemental hits glvl 20 ("longevity/gnome").
   purchase until 22, saving credits for it), then stim eff 4, stim regen 3, BA 5, ... as before minus the IS 15/18 steps.
   At the time: IS 12/22 (next 1040), BA 4/8, stim eff 3/8, stim regen 2/5, salvage 3/5, 636 credits.
 - autotrain: DFA 1, punch 2, kick 2, jump jet 3 (Gnome wants damage; dodging also costs heat with 2/2 heat techs),
-  heat management 3, transpose 1 from suit glvl 50, critical hit 1 from 55 (`jugg_train_from`).
+  heat management 3, transpose 1 from guild level 60, critical hit 1 from 55 (`jugg_train_from`, checked against my[score][guild_level]; a game refusal stores the real level).
 - autoadvance: con 1, dex 2, str 2, int 5 (karvec 2026-10-29; 10 on 10-26, was 2 before that and soaked xp) with `jugg_adv_max` int 100 (int adds reinforce AC; 100 is enough).
 - `overmax` and `eb` are Gnome toggles (each command flips them). Both ON since 2026-10-26: "Gnome overmax healing
   enabled.", "Gnome damage focusing enabled." (eb = EB conversion). Not automated.
