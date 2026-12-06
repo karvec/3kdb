@@ -323,7 +323,8 @@
     #if {"$lastBot" == "$xlastBot"} {#var lastBot {}};
     #if {"$theme" == "$xtheme"} {#var theme {}};
     #if {"$gags" == "$xgags"} {#var gags {}};
-    #if {"$my" == "$xmy"} {#var my {}};
+    #NOP -- Check that xmy exists, comparing the text crashes tt++ once my gets very large;
+    #if {!&{xmy}} {#var my {}};
     #if {"$whitelist" == "$xwhitelist"} {#var whitelist {}};
     #if {"$dReportList" == "$xdReportList"} {#read common/3kReport.tin};
     #if {"$toggles" == "$xtoggles"} {#var toggles {}};
@@ -356,6 +357,14 @@
 #ticker status_ticker {_variable_export;} {600};
 
 #action {As the energies swirl around you, you feel heartier and more robust.} {
+    #var my[status][laugh] 1;
+} {1};
+
+#action {^You let out a deep, loud laugh.  As you laugh, energies in the air begin to} {
+    #var my[status][laugh] 1;
+} {1};
+
+#action {^Constitution +%d%s%*Heartening Laugh} {
     #var my[status][laugh] 1;
 } {1};
 #action {^Heartening Laugh fades from you.$} {
