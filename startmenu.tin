@@ -1377,7 +1377,7 @@ menu_load;
     #var menu_swt_c {$menu_swt};
     #unvar menu_swt;
     #var menu_swt_i 0;
-    #loop 1 $menu[count] i {#if {"$menu_chars[$i]" == "$menu_swt_c"} {#var menu_swt_i $i}};
+    #if {$menu[count] > 0} {#loop 1 $menu[count] i {#if {"$menu_chars[$i]" == "$menu_swt_c"} {#var menu_swt_i $i}}};
     #if {$menu_swt_i} {menu_login $menu_swt_i} {
         #var menu[msg] {<faa>swt: $menu_swt_c isn't on the character list<088>};
         menu_draw;
