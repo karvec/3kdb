@@ -143,10 +143,6 @@
     #class bootVars write vars/boot.tin;
 };
 
-#NOP -- Strategies, corpse actions and mob kill actions are kept per guild in strategyGuild, corpseGuild and;
-#NOP -- mkaGuild (saved in vars.tin), so a gswap puts back the ones last used in the new guild.;
-#NOP -- _guild_list_swap <store> <list> <catalog> <new guild>: save <list> for this guild, then load the new;
-#NOP -- guild's. A guild with nothing saved keeps only the entries the catalog lists for all guilds;
 #alias {_guild_list_swap} {
     #var guild_list {${%2}};
     #if {"$guild" != ""} {#var {%1[$guild]} {$guild_list}};
@@ -176,7 +172,6 @@
 };
 
 #alias _variable_export {
-    #NOP -- Outside the global class, so the stores themselves aren't written as well as their x copies;
     #if {"$guild" != ""} {
         #var strategyGuild[$guild] {$strategyActive};
         #var corpseGuild[$guild] {$corpseActions};
@@ -188,7 +183,6 @@
     #var xstrategyGuild $strategyGuild;
     #var xcorpseGuild $corpseGuild;
     #var xmkaGuild $mkaGuild;
-    #NOP -- The game's reflexes, ktrig, panic and repeat per guild (startmenu.tin's gswap);
     #var xgameGuild $gameGuild;
     #var xcorpseActions $corpseActions;
     #var xmkaActions $mkaActions;
@@ -310,7 +304,6 @@
     #if {&xgameGuild} {#var gameGuild $xgameGuild};
     #var mkaGuild $xmkaGuild;
     #if {"$mkaGuild" == "$xmkaGuild"} {#var mkaGuild {}};
-    #NOP -- Logging in to another guild than last time (the startup menu) uses that guild's lists;
     #if {"$guild" != ""} {
         #if {&strategyGuild[$guild]} {#var strategyActive {$strategyGuild[$guild]}};
         #if {&corpseGuild[$guild]} {#var corpseActions {$corpseGuild[$guild]}};

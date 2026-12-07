@@ -66,7 +66,6 @@
     keep key
 };
 
-#NOP -- UNDERDARK ARENA;
 #alias challenge_all {
     challenge grundar;
     challenge sholan;
